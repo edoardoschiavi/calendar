@@ -3,7 +3,7 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
-import CourtCalendar from "./component/CourtCalendar";
+import CourtCalendar from "./CourtCalendar/CourtCalendar.jsx";
 
 function App() {
   return <CourtCalendar />;
