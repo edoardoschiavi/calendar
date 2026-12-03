@@ -41,24 +41,68 @@ export default function LessonBlock({
         }.`
     )
     .join(", ");
+    const COLORS = [
+        "#2563EB", // blu
+        "#059669", // verde
+        "#7C3AED", // viola
+        "#DC2626", // rosso
+        "#EA580C", // arancio
+        "#0891B2", // azzurro
+    ];
+
+    function getStudentColor() {
+        const firstStudent = lesson.users?.[0];
+
+        if (!firstStudent)
+            return "#2563EB";
+
+        return COLORS[
+            firstStudent.id % COLORS.length
+        ];
+    }
+
+    const studentColor = getStudentColor();
 
   return (
     <button
-      onClick={onClick}
+    onClick={onClick}
+    onMouseEnter={(e) => {
+        e.currentTarget.style.transform =
+            "translateY(-2px)";
+
+        e.currentTarget.style.boxShadow =
+            "0 8px 20px rgba(0,0,0,0.18)";
+    }}
+
+    onMouseLeave={(e) => {
+        e.currentTarget.style.transform =
+            "translateY(0)";
+
+        e.currentTarget.style.boxShadow =
+            "0 4px 12px rgba(0,0,0,0.12)";
+    }}
       style={{
         ...styles.lessonBlock,
         top,
         height,
-        background: isDraft
-          ? "#FFFDF0"
-          : "#00A3A3",
+
+        background: isDraft ? "#FFFDF0" : "#FFFFFF",
+
         border: isDraft
-          ? "1.5px dashed #C99A3C"
-          : "none",
-        color: isDraft
-          ? "#605E5C"
-          : "#ffffff",
-      }}
+            ? "1.5px dashed #C99A3C"
+            : "1px solid #E5E7EB",
+
+        borderLeft: isDraft
+            ? "1.5px dashed #C99A3C"
+            : `6px solid ${studentColor}`,
+
+        color: "#111827",
+        borderRadius: 12,
+        boxShadow: "0 4px 12px rgba(0,0,0,0.12)",
+        cursor: "pointer",
+        transition: "transform .15s ease, box-shadow .15s ease",
+        overflow: "hidden",
+        }}
     >
       <span
         style={

@@ -21,17 +21,29 @@ export default function ModalShell({
       style={{
         ...styles.overlay,
         ...(isMobile
-          ? styles.overlayMobile
-          : {}),
+        ? styles.overlayMobile
+        : {}),
+        backdropFilter:
+        "blur(6px)",
+        animation:
+        "fadeIn .18s ease-out",
       }}
       onClick={onClose}
     >
       <div
         style={{
           ...styles.modal,
-          ...(isMobile
+            ...(isMobile
             ? styles.modalMobile
             : {}),
+
+            borderRadius: 22,
+
+            boxShadow:
+            "0 20px 50px rgba(0,0,0,.18)",
+
+            animation:
+            "modalIn .22s ease-out",
         }}
         onClick={(e) =>
           e.stopPropagation()

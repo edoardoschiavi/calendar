@@ -7,19 +7,20 @@ export const styles = {
   app: {
     display: "flex",
     minHeight: "100vh",
-    background: "#FFFFFF",
+    background: "#F8FAFC",
     color: "#323130",
     fontFamily: "'Inter', system-ui, sans-serif",
   },
   sidebar: {
-    width: 240,
+    width: 250,
     flexShrink: 0,
-    borderRight: "1px solid #EDEBE9",
+    borderRight: "1px solid #E5E7EB",
     padding: "24px 18px",
     display: "flex",
     flexDirection: "column",
     gap: 22,
-    background: "#F3F3F3", // Modificato come richiesto
+    background: "#FFFFFF", // Modificato come richiesto,
+    boxShadow: "0 1px 6px rgba(0,0,0,.04)"
   },
   sidebarOverlay: {
     position: "fixed",
@@ -82,10 +83,14 @@ export const styles = {
   topbar: { 
     display: "flex", 
     alignItems: "center", 
-    justifyContent: "space-between", 
-    background: "#F3F3F3", // Modificato come richiesto
+    justifyContent: "space-between",
     padding: "16px 24px",
-    borderBottom: "1px solid #EDEBE9",
+    borderBottom: "1px solid #E5E7EB",
+    position: "sticky",
+    top: 0,
+    zIndex: 20,
+    background: "#FFFFFF",
+    boxShadow:"0 1px 3px rgba(0,0,0,.08)"
   },
   contentArea: {
     flex: 1,
@@ -109,9 +114,9 @@ export const styles = {
     color: "#323130",
   },
   todayBtn: {
-    border: "1px solid #EDEBE9",
+    border: "1px solid #D1D5DB",
     background: "#FFFFFF",
-    borderRadius: 6,
+    borderRadius: 10,
     padding: "6px 12px",
     fontSize: 13.5,
     fontWeight: 600,
@@ -129,14 +134,22 @@ export const styles = {
     marginBottom: 14,
   },
 
-  calendarWrap: { flex: 1, position: "relative", border: "1px solid #EDEBE9", borderRadius: 8, background: "#FFFFFF", overflow: "hidden" },
+  calendarWrap: { flex: 1, position: "relative", border: "1px solid #EDEBE9", borderRadius: 18, background: "#FFFFFF", overflow: "hidden", boxShadow:"0 10px 30px rgba(0,0,0,.06)",},
   grid: { display: "flex", flexDirection: "column", height: "100%", position: "relative", background: "#FFFFFF" },
   gridHeadRow: { display: "flex", borderBottom: "1px solid #EDEBE9", background: "#F3F3F3" },
   gutterCell: { width: 56, flexShrink: 0 },
   dayHeadCell: { flex: 1, padding: "10px 0", display: "flex", flexDirection: "column", alignItems: "center", gap: 2, borderLeft: "1px solid #EDEBE9" },
-  dayHeadNum: { fontFamily: "'Fraunces', serif", fontSize: 18, fontWeight: 600, color: "#323130" },
-  dayHeadNumToday: { color: "#0078D4" },
-  dayHeadLabel: { fontSize: 11, textTransform: "uppercase", letterSpacing: "0.06em", color: "#605E5C" },
+  dayHeadNum: { fontFamily: "'Fraunces', serif", fontSize: 24, fontWeight: 700, color: "#323130" },
+  dayHeadNumToday: {background: "#0078D4",
+  color: "#FFF",
+  width: 40,
+  height: 40,
+  borderRadius: "50%",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  margin: "0 auto"},
+  dayHeadLabel: { fontSize: 11, textTransform: "uppercase", letterSpacing: "0.04em", color: "#6B7280" },
 
   gridBody: { display: "flex", flex: 1, overflowY: "auto", background: "#FFFFFF" },
   gutterCol: { width: 56, flexShrink: 0, background: "#F3F3F3" },
@@ -425,4 +438,31 @@ export const globalCss = `
   ::-webkit-scrollbar { width: 8px; height: 8px; }
   ::-webkit-scrollbar-thumb { background: #EDEBE9; border-radius: 4px; }
   .grid-body { touch-action: pan-y; }
-`;
+  
+    @keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+    }
+
+    @keyframes modalIn {
+    from {
+        opacity: 0;
+        transform:
+        translateY(10px)
+        scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+        translateY(0)
+        scale(1);
+    }
+    }
+`
+;
