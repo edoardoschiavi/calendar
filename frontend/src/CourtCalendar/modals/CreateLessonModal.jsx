@@ -72,6 +72,9 @@ export default function CreateLessonModal({
   async function submit(e) {
     e.preventDefault();
 
+    if (!selectedIds || selectedIds.length === 0)
+      return;
+
     if (
       new Date(end) <=
       new Date(start)
@@ -227,7 +230,7 @@ export default function CreateLessonModal({
             style={
               styles.primaryBtn
             }
-            disabled={submitting}
+            disabled={submitting || !selectedIds?.length}
           >
             {submitting
               ? "Salvataggio…"
