@@ -44,6 +44,7 @@ public class UserService implements IUserService {
                 .map(existingUser -> {
                     existingUser.setFirstName(request.getFirstName());
                     existingUser.setLastName(request.getLastName());
+                    existingUser.setCellNumber(request.getCellNumber());
                     existingUser.setFitpCard(request.getFitpCard());
                     return  userRepository.save(existingUser);
                 })

@@ -7,6 +7,7 @@ import com.tennis.calendar.request.CreateUserRequest;
 import com.tennis.calendar.request.UpdateUserRequest;
 import com.tennis.calendar.service.user.IUserService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,6 +16,7 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/users")
+@Slf4j
 public class UserController {
 
     private final IUserService userService;
@@ -42,6 +44,7 @@ public class UserController {
     @PutMapping("/{userId}/update")
     public ResponseEntity<ApiResponse> updateUser(@RequestBody UpdateUserRequest request, @PathVariable Long userId) {
         User user = userService.updateUser(request, userId);
+        log.debug("User updated: {}", user);
         UserDto convertedUser = userService.convertUserToDto(user);
         return ResponseEntity.ok(new ApiResponse("Success!", convertedUser));
     };
